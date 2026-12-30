@@ -43,3 +43,27 @@ testJoinList('mix of collapsed and expanded folders', {
 - scripts/c.sh
 - test/* (6 files)`,
 });
+
+testJoinList('collapsed folder with files in subfolders', {
+	list: [
+		'eslint-plugin/index.ts',
+		'eslint-plugin/utils.ts',
+		'eslint-plugin/rules/a.ts',
+		'eslint-plugin/rules/b.ts',
+		'eslint-plugin/rules/c.ts',
+		'eslint-plugin/rules/d.ts',
+	],
+	expected: '- eslint-plugin/**/*.ts (6 files)',
+});
+
+testJoinList('collapsed folder with mixed files in subfolders', {
+	list: [
+		'source/a.js',
+		'source/b.js',
+		'source/c.js',
+		'source/d.ts',
+		'source/e/f.js',
+		'source/e/g.js',
+	],
+	expected: '- source/**/* (6 files)',
+});

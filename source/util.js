@@ -171,7 +171,14 @@ export const groupFilesInFolders = (files, groupingMinimumDepth = 1, groupingThr
 	const lines = [];
 	for (const [folder, filesInFolder] of Object.entries(groups)) {
 		if (filesInFolder.length > groupingThresholdCount) {
-			lines.push(`- ${folder}/* ${chalk.bold.white(`(${filesInFolder.length} files)`)}`);
+			// `folder/*` does not cover subfolders, so say `**` when some of the files are in one
+			let pattern = '*';
+			if (filesInFolder.some(file => file.split('/').length > groupingMinimumDepth + 1)) {
+				const extensions = new Set(filesInFolder.map(file => path.extname(file)));
+				pattern = `**/*${extensions.size === 1 ? [...extensions][0] : ''}`;
+			}
+
+			lines.push(`- ${folder}/${pattern} ${chalk.bold.white(`(${filesInFolder.length} files)`)}`);
 			continue;
 		}
 
